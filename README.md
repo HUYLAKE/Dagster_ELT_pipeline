@@ -39,30 +39,51 @@ The project follows an ELT architecture with three main stages:
 2. **Transform:** Apply SQL transformations and business logic using dbt.
 3. **Orchestrate:** Manage data dependencies, execution, and monitoring using Dagster.
 
-```mermaid
 flowchart TD
-    A["Synthetic E-commerce Data"]
-    B["Python + Faker"]
-    C["dlt Ingestion"]
-    D[("MySQL<br/>ecommerce dataset")]
-    E["dbt Staging Layer"]
-    F["dbt Marts Layer"]
-    G["Analytics-ready Tables"]
-    H["Dagster Orchestration"]
-    I["Power BI / BI Tools"]
+    subgraph ING["INGESTION"]
+        direction TB
+        C["dlt: customers"]
+        P["dlt: products"]
+        O["dlt: orders"]
+    end
 
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G -.-> I
+    subgraph TRANS["TRANSFORMATION"]
+        direction TB
 
-    H -.-> C
-    H -.-> E
-    H -.-> F
-```
+        SC["stg_customers"]
+        SP["stg_products"]
+        SO["stg_orders"]
+
+        DC["dim_customers"]
+        DP["dim_products"]
+
+        FO["fact_orders"]
+
+        DS["daily_sales"]
+        CP["customer_performance"]
+
+        SC --> DC
+        SP --> DP
+
+        DC --> FO
+        DP --> FO
+        SO --> FO
+
+        FO --> DS
+        FO --> CP
+    end
+
+    C --> SC
+    P --> SP
+    O --> SO
+
+    classDef ingestion fill:#E8EDF5,stroke:#66758A,color:#172033,stroke-width:1.5px
+    classDef staging fill:#E8EDF5,stroke:#66758A,color:#172033,stroke-width:1.5px
+    classDef marts fill:#E8EDF5,stroke:#66758A,color:#172033,stroke-width:1.5px
+
+    class C,P,O ingestion
+    class SC,SP,SO staging
+    class DC,DP,FO,DS,CP marts
 
 ### Technology Stack
 
