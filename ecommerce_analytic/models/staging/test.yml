@@ -1,0 +1,75 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned and standardized ecommerce customers"
+    columns:
+      - name: customer_id
+        description: "Unique identifier of each customer"
+        tests:
+          - not_null
+          - unique
+
+      - name: full_name
+        tests:
+          - not_null
+
+      - name: email
+        tests:
+          - not_null
+          - unique
+
+      - name: registered_at
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned and standardized ecommerce products"
+    columns:
+      - name: product_id
+        description: "Unique identifier of each product"
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        tests:
+          - not_null
+
+      - name: unit_price
+        tests:
+          - not_null
+
+      - name: stock_quantity
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned and standardized ecommerce orders"
+    columns:
+      - name: order_id
+        description: "Unique identifier of each order"
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: quantity
+        tests:
+          - not_null
+
+      - name: total_amount
+        tests:
+          - not_null
+
+      - name: status
+        tests:
+          - not_null
